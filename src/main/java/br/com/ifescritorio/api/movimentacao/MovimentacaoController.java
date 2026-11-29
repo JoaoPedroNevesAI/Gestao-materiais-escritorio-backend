@@ -93,7 +93,7 @@ public class MovimentacaoController {
     @PutMapping("/{id}/aprovar")
     public Movimentacao aprovar(
             @PathVariable Long id,
-            @Valid @RequestBody AprovarMovimentacaoRequest request,
+            @Valid @Valid @RequestBody AprovarMovimentacaoRequest request,
             @AuthenticationPrincipal Usuario admin) {
 
         return service.aprovar(
