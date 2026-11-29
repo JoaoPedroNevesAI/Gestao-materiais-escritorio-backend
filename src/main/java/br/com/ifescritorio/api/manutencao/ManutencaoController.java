@@ -63,7 +63,7 @@ public class ManutencaoController {
     @PutMapping("/{id}/aprovar")
     public Manutencao aprovar(
             @PathVariable Long id,
-            @Valid @Valid @RequestBody AprovarManutencaoRequest request) {
+            @Valid @RequestBody AprovarManutencaoRequest request) {
 
         return service.aprovar(
                 id,
@@ -77,7 +77,7 @@ public class ManutencaoController {
     @PutMapping("/{id}/reprovar")
     public Manutencao reprovar(
             @PathVariable Long id,
-            @RequestBody AprovarManutencaoRequest request) {
+            @Valid @RequestBody AprovarManutencaoRequest request) {
 
         return service.reprovar(
                 id,
