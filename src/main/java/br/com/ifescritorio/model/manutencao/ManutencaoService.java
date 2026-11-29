@@ -17,6 +17,7 @@ import br.com.ifescritorio.model.patrimonio.Patrimonio;
 import br.com.ifescritorio.model.patrimonio.PatrimonioRepository;
 import br.com.ifescritorio.model.usuario.Usuario;
 import br.com.ifescritorio.util.exception.EntidadeNaoEncontradaException;
+import br.com.ifescritorio.util.exception.RegraNegocioException;
 
 @Service
 public class ManutencaoService {
@@ -38,6 +39,11 @@ public class ManutencaoService {
             Long patrimonioId,
             String descricao,
             Usuario usuario) {
+
+        if (usuario == null) {
+            throw new RegraNegocioException(
+                    "Usuário solicitante não identificado.");
+        }
 
         Patrimonio patrimonio =
                 patrimonioRepository.findById(patrimonioId)
@@ -91,6 +97,8 @@ public class ManutencaoService {
                                         "Manutencao",
                                         id));
 
+        validarSolicitacaoPendente(manutencao);
+
         Map<String, Object> dadosAnteriores = dadosManutencao(manutencao);
 
         manutencao.setStatus(
@@ -139,6 +147,8 @@ public class ManutencaoService {
                                         "Manutencao",
                                         id));
 
+        validarSolicitacaoPendente(manutencao);
+
         Map<String, Object> dadosAnteriores = dadosManutencao(manutencao);
 
         manutencao.setStatus(
@@ -186,6 +196,11 @@ public class ManutencaoService {
                                 new EntidadeNaoEncontradaException(
                                         "Manutencao",
                                         id));
+
+        if (manutencao.getStatus() != StatusManutencao.APROVADA) {
+            throw new RegraNegocioException(
+                    "Somente uma manutenção aprovada pode ser concluída.");
+        }
 
         Map<String, Object> dadosAnteriores = dadosManutencao(manutencao);
 
@@ -251,8 +266,22 @@ public class ManutencaoService {
     public List<Manutencao> listarPorPatrimonio(
             Long patrimonioId) {
 
+        patrimonioRepository.findById(patrimonioId)
+                .orElseThrow(() ->
+                        new EntidadeNaoEncontradaException(
+                                "Patrimonio",
+                                patrimonioId));
+
         return repository
                 .findByPatrimonioIdOrderByDataSolicitacaoDesc(
                         patrimonioId);
+    }
+
+    private void validarSolicitacaoPendente(Manutencao manutencao) {
+
+        if (manutencao.getStatus() != StatusManutencao.PENDENTE) {
+            throw new RegraNegocioException(
+                    "A solicitação de manutenção não está pendente.");
+        }
     }
 }
