@@ -2,6 +2,8 @@ package br.com.ifescritorio.api.manutencao;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
@@ -35,7 +37,7 @@ public class ManutencaoController {
     )
     @PostMapping("/solicitar")
     public Manutencao solicitar(
-            @RequestBody ManutencaoRequest request) {
+            @Valid @RequestBody ManutencaoRequest request) {
 
         String email =
                 SecurityContextHolder
@@ -61,7 +63,7 @@ public class ManutencaoController {
     @PutMapping("/{id}/aprovar")
     public Manutencao aprovar(
             @PathVariable Long id,
-            @RequestBody AprovarManutencaoRequest request) {
+            @Valid @RequestBody AprovarManutencaoRequest request) {
 
         return service.aprovar(
                 id,
@@ -78,6 +80,21 @@ public class ManutencaoController {
             @RequestBody AprovarManutencaoRequest request) {
 
         return service.reprovar(
+                id,
+                request.getObservacaoAdmin());
+    }
+
+
+    @Operation(
+        summary = "Concluir manutenção",
+        description = "Registra a conclusão de uma manutenção previamente aprovada."
+    )
+    @PutMapping("/{id}/concluir")
+    public Manutencao concluir(
+            @PathVariable Long id,
+            @Valid @RequestBody AprovarManutencaoRequest request) {
+
+        return service.concluir(
                 id,
                 request.getObservacaoAdmin());
     }
