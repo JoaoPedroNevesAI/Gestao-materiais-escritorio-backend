@@ -18,7 +18,7 @@ public interface RegistroAuditoriaRepository
             FROM RegistroAuditoria registro
             WHERE (:usuarioId IS NULL OR registro.usuarioId = :usuarioId)
               AND (:acao IS NULL OR registro.acao = :acao)
-              AND (:entidade IS NULL OR LOWER(registro.entidade) = LOWER(:entidade))
+              AND (:entidade IS NULL OR UPPER(registro.entidade) = :entidade)
               AND (:registroId IS NULL OR registro.registroId = :registroId)
               AND (:dataInicio IS NULL OR registro.dataHora >= :dataInicio)
               AND (:dataFim IS NULL OR registro.dataHora <= :dataFim)
