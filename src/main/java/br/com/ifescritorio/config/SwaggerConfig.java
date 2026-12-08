@@ -1,6 +1,10 @@
+
 package br.com.ifescritorio.config;
 
+import java.util.List;
+
 import org.springdoc.core.models.GroupedOpenApi;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -10,9 +14,13 @@ import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
+import io.swagger.v3.oas.models.servers.Server;
 
 @Configuration
 public class SwaggerConfig {
+
+    @Value("${APP_PUBLIC_URL:http://localhost:8080}")
+    private String appPublicUrl;
 
     @Bean
     public OpenAPI customOpenAPI() {
@@ -20,6 +28,13 @@ public class SwaggerConfig {
         final String securitySchemeName = "bearerAuth";
 
         return new OpenAPI()
+
+                // URL pública da API
+                .servers(List.of(
+                        new Server()
+                                .url(appPublicUrl)
+                                .description("Servidor da API")
+                ))
 
                 .addSecurityItem(
                         new SecurityRequirement()
