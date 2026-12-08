@@ -1,3 +1,0 @@
-Arquivo temporário para testar a detecção de novos commits pela integração GitHub da Railway.
-
-Este arquivo não faz parte da aplicação e poderá ser removido após a validação do auto-deploy.
