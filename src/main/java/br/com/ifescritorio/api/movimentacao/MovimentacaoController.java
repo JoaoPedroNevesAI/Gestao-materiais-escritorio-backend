@@ -2,6 +2,8 @@ package br.com.ifescritorio.api.movimentacao;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -31,7 +33,7 @@ public class MovimentacaoController {
     )
     @PostMapping
     public Movimentacao solicitar(
-            @RequestBody MovimentacaoRequest request,
+            @Valid @RequestBody MovimentacaoRequest request,
             @AuthenticationPrincipal Usuario usuario) {
 
         return service.solicitar(
@@ -91,7 +93,7 @@ public class MovimentacaoController {
     @PutMapping("/{id}/aprovar")
     public Movimentacao aprovar(
             @PathVariable Long id,
-            @RequestBody AprovarMovimentacaoRequest request,
+            @Valid @RequestBody AprovarMovimentacaoRequest request,
             @AuthenticationPrincipal Usuario admin) {
 
         return service.aprovar(
@@ -108,7 +110,7 @@ public class MovimentacaoController {
     @PutMapping("/{id}/reprovar")
     public Movimentacao reprovar(
             @PathVariable Long id,
-            @RequestBody AprovarMovimentacaoRequest request,
+            @Valid @RequestBody AprovarMovimentacaoRequest request,
             @AuthenticationPrincipal Usuario admin) {
 
         return service.reprovar(

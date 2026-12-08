@@ -2,6 +2,8 @@ package br.com.ifescritorio.config;
 
 import java.util.Arrays;
 
+import jakarta.servlet.DispatcherType;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -38,6 +40,9 @@ public class SecurityConfiguration {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
+
+                .dispatcherTypeMatchers(DispatcherType.ERROR)
+                .permitAll()
 
                 .requestMatchers(HttpMethod.OPTIONS, "/**")
                 .permitAll()

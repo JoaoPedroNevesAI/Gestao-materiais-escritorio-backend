@@ -1,6 +1,7 @@
 package br.com.ifescritorio.model.auditoria;
 
 import java.time.LocalDateTime;
+import java.util.Locale;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -99,7 +100,7 @@ public class AuditoriaService {
         String entidadeFiltro =
                 entidade == null || entidade.isBlank()
                         ? null
-                        : entidade.trim();
+                        : entidade.trim().toUpperCase(Locale.ROOT);
 
         return repository.buscar(
                 usuarioId,
