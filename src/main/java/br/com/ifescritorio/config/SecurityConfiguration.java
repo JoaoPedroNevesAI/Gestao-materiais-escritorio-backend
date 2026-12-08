@@ -216,7 +216,10 @@ public class SecurityConfiguration {
             "http://localhost:5173",
             "http://localhost:8080",
             "http://localhost:8081",
-            "http://localhost:19006"
+            "http://localhost:19006",
+            // Frontend Vercel: domínio do projeto e domínio da implantação atual
+            "https://gestao-materiais-escritorio-fronten-sigma.vercel.app",
+            "https://gestao-materiais-escritorio-frontend-9meudz6fu-ife-scritorio.vercel.app"
         ));
 
         configuration.setAllowedMethods(Arrays.asList(
